@@ -1,34 +1,46 @@
-# Smart Vacuum Cleaner – ROS 2 (ROS301E Homework 1)
+# ROS301E – Smart Vacuum Cleaner – HW2 (branch `hw2`)
 
-A simulated home vacuum cleaner in ROS 2 Humble, written in C++.
+HW2: robot model (Xacro), Gazebo with lidar + camera, keyboard control, TF, RViz2.
+HW1 is on branch `main` (unchanged).
 
-The system has three nodes:
-- hardware_driver_node: publishes the robot status on /vacuum/status (1 Hz)
-- map_loader_node: service /vacuum/set_floor_level to load a floor map
-- task_manager_node: action /vacuum/clean_session to run a cleaning session
+## Versions
+Ubuntu 22.04 · ROS 2 Humble · Gazebo Fortress 6.18
 
-The custom msg, srv and action files are in the package smart_vacuum_interfaces.
+## Install
+```bash
+sudo apt install ros-humble-ros-gz ros-humble-xacro ros-humble-teleop-twist-keyboard ros-humble-tf2-tools xterm
+```
 
 ## Build
-
-    cd ~/vacuum_ws
-    colcon build
-    source install/setup.bash
+```bash
+cd ~/vacuum_ws
+colcon build
+source install/setup.bash
+```
 
 ## Run
+```bash
+ros2 launch smart_vacuum_gazebo sim.launch.py speed:=0.3 turn:=1.2
+```
+Arguments: `use_camera` (true), `rviz` (true), `speed` (0.2), `turn` (0.8)
 
-    ros2 launch smart_vacuum vacuum_system.launch.xml
+Model only: `ros2 launch smart_vacuum_gazebo display.launch.py`
 
-## Test (in a second terminal)
+## Keys
+Click into the xterm window first.
 
-    ros2 topic echo /vacuum/status
-    ros2 service call /vacuum/set_floor_level smart_vacuum_interfaces/srv/SetFloorLevel "{floor_id: 'Floor_1'}"
-    ros2 action send_goal /vacuum/clean_session smart_vacuum_interfaces/action/CleanSession "{mode: 1, power_mode: 2}" --feedback
+| Key | Motion |
+|---|---|
+| `i` / `,` | forward / backward |
+| `j` / `l` | turn left / right |
+| `J` / `L` | sideways left / right |
+| `k` | stop |
 
-Cancel a running goal:
+## Screenshots
+![gazebo](docs/v1_gazebo.png)
+![rviz](docs/v1_rviz.png)
+![tf](docs/v2_tf_tree.png)
+![graph](docs/v4_rqt_graph.png)
 
-    ros2 service call /vacuum/clean_session/_action/cancel_goal action_msgs/srv/CancelGoal "{}"
-
-mode: 0 = MAP_ONLY, 1 = CLEAN_EXISTING_MAP, 2 = SLAM_AND_CLEAN
-power_mode: 0 = ECO, 1 = STANDARD, 2 = TURBO
-
+## Video
+VIDEO_LINK_HERE
