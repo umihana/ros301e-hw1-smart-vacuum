@@ -43,4 +43,5 @@ Click into the xterm window first.
 ![graph](docs/v4_rqt_graph.png)
 
 ## Video
-VIDEO_LINK_HERE
+[compressed-ezgif.com-video-compressor.webm](https://github.com/user-attachments/assets/49cfd635-d5d1-47dc-bcce-33597348f954)
+
